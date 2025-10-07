@@ -1,4 +1,4 @@
-# PyNet - Secure Decentralized Peer-to-Peer Network
+# mini-freenet - Secure Decentralized Peer-to-Peer Network
 
 A secure, decentralized peer-to-peer network inspired by Freenet, built in Python with end-to-end encryption, automatic node discovery, and proxy support.
 
@@ -34,6 +34,13 @@ A secure, decentralized peer-to-peer network inspired by Freenet, built in Pytho
 * <b>Content Replication</b> - Data stored across multiple nodes
 * <b>Connection Tracking</b> - Monitor connection duration and status
 
+## 📊 Dashboard
+
+* Live Statistics - Real-time network metrics
+* Activity Feed - Recent network events and actions
+* Quick Actions - One-click access to common operations
+* System Status - Node health and connection information
+
 ## 🚀 Quick Start
 ### Installation
  ### 1. Clone the repository
@@ -52,6 +59,19 @@ pip install -r requirements.txt
 ### 3. Start your first node
 ```bash
 python main.py --name "alice" --port 8001
+```
+
+### Web-UI
+
+```bash
+# Start node with web UI (auto-assigns port)
+python main.py --name "alice"
+
+# Start with specific web UI port
+python main.py --name "bob" --web-port 8080
+
+# Start without web UI
+python main.py --name "charlie" --no-web
 ```
 
 ### Basic Usage
