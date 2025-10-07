@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyNet - Secure Decentralized Network</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>PyNet</span>
+                    <div class="logo-badge">Secure</div>
+                </div>
+                <div class="node-info">
+                    <div class="node-name" id="nodeName">Loading...</div>
+                    <div class="node-status">
+                        <span class="status-dot online"></span>
+                        <span id="nodeStatus">Connected</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-chart-network"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="messages">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                    <span class="badge" id="messageCount">0</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="network">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Network</span>
+                    <span class="badge" id="peerCount">0</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="content">
+                    <i class="fas fa-database"></i>
+                    <span>Content</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="security">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Security</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="connection-stats">
+                    <div class="stat">
+                        <i class="fas fa-microchip"></i>
+                        <span>Node</span>
+                        <span class="stat-value" id="nodePort">--</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-globe"></i>
+                        <span>Web UI</span>
+                        <span class="stat-value" id="webPort">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="content-header">
+                    <div class="header-title">
+                        <h1>Network Dashboard</h1>
+                        <p>Monitor your secure decentralized network</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="quickConnect">
+                            <i class="fas fa-plus"></i> Connect Node
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon peers">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statsPeers">0</h3>
+                            <p>Connected Nodes</p>
+                            <div class="stat-trend" id="peersTrend">
+                                <i class="fas fa-arrow-up"></i> Stable
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon messages">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statsMessages">0</h3>
+                            <p>Total Messages</p>
+                            <div class="stat-trend" id="messagesTrend">
+                                <i class="fas fa-clock"></i> Recent
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon content">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statsContent">0</h3>
+                            <p>Stored Items</p>
+                            <div class="stat-trend" id="contentTrend">
+                                <i class="fas fa-hdd"></i> Storage
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon security">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statsEncrypted">0%</h3>
+                            <p>Encryption Rate</p>
+                            <div class="stat-trend" id="securityTrend">
+                                <i class="fas fa-lock"></i> Secure
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt"></i> Recent Activity</h3>
+                            <button class="btn btn-sm" id="refreshActivity">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-feed" id="activityFeed">
+                                <div class="activity-item">
+                                    <i class="fas fa-info-circle info"></i>
+                                    <div class="activity-content">
+                                        <p>Welcome to PyNet Dashboard</p>
+                                        <small>Just now</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-rocket"></i> Quick Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions-grid">
+                                <button class="action-card" data-action="publish">
+                                    <i class="fas fa-upload"></i>
+                                    <span>Publish Content</span>
+                                    <small>Share with network</small>
+                                </button>
+                                <button class="action-card" data-action="message">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>New Message</span>
+                                    <small>Secure chat</small>
+                                </button>
+                                <button class="action-card" data-action="discover">
+                                    <i class="fas fa-search"></i>
+                                    <span>Discover Nodes</span>
+                                    <small>Find peers</small>
+                                </button>
+                                <button class="action-card" data-action="security">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Security Center</span>
+                                    <small>Encryption settings</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messages" class="tab-content">
+                <div class="content-header">
+                    <div class="header-title">
+                        <h1>Secure Messaging</h1>
+                        <p>End-to-end encrypted private communications</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="newMessageBtn">
+                            <i class="fas fa-plus"></i> New Message
+                        </button>
+                        <button class="btn btn-secondary" id="clearMessagesBtn">
+                            <i class="fas fa-trash"></i> Clear Old
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages-container">
+                    <div class="conversations-panel">
+                        <div class="panel-header">
+                            <h3>Conversations</h3>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm" id="refreshConversations">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search conversations..." id="conversationSearch">
+                        </div>
+                        <div class="conversations-list" id="conversationsList">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="chat-panel">
+                        <div class="chat-header" id="chatHeader">
+                            <div class="chat-info">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <h4>Select a conversation</h4>
+                                    <p>Choose a node to start messaging</p>
+                                </div>
+                            </div>
+                            <div class="chat-actions" id="chatActions" style="display: none;">
+                                <button class="btn btn-sm" id="chatInfoBtn">
+                                    <i class="fas fa-info-circle"></i> Info
+                                </button>
+                                <button class="btn btn-sm btn-danger" id="deleteChatBtn">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="messages-panel" id="messagesPanel">
+                            <div class="no-messages" id="noMessages">
+                                <i class="fas fa-comments"></i>
+                                <h3>No conversation selected</h3>
+                                <p>Choose a node from the list to start a secure chat</p>
+                                <button class="btn btn-primary" id="startChatBtn">
+                                    <i class="fas fa-plus"></i> Start New Chat
+                                </button>
+                            </div>
+                            <div class="messages-view" id="messagesView" style="display: none;">
+                                <div class="messages-list" id="messagesList"></div>
+                                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                                    <div class="typing-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                    <span>typing...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="message-input-container" id="messageInputContainer" style="display: none;">
+                            <div class="message-input-wrapper">
+                                <div class="message-input">
+                                    <textarea placeholder="Type your secure message..." id="messageInput" rows="1"></textarea>
+                                    <button class="send-btn" id="sendMessageBtn">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                                <div class="message-options">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="encryptMessage" checked>
+                                        <span class="slider"></span>
+                                        <span class="toggle-label">
+                                            <i class="fas fa-lock"></i> Encrypt
+                                        </span>
+                                    </label>
+                                    <button class="btn btn-sm" id="attachFileBtn" title="Attach file">
+                                        <i class="fas fa-paperclip"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Tab -->
+            <div id="network" class="tab-content">
+                <div class="content-header">
+                    <div class="header-title">
+                        <h1>Network Nodes</h1>
+                        <p>Manage your peer-to-peer connections</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="connectNodeBtn">
+                            <i class="fas fa-plus"></i> Connect Node
+                        </button>
+                        <button class="btn btn-secondary" id="scanNetworkBtn">
+                            <i class="fas fa-wifi"></i> Scan Network
+                        </button>
+                    </div>
+                </div>
+
+                <div class="network-container">
+                    <div class="network-stats">
+                        <div class="network-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="totalNodes">0</span>
+                                <span class="stat-label">Total Nodes</span>
+                            </div>
+                        </div>
+                        <div class="network-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="verifiedNodes">0</span>
+                                <span class="stat-label">Verified</span>
+                            </div>
+                        </div>
+                        <div class="network-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="activeNodes">0</span>
+                                <span class="stat-label">Active</span>
+                            </div>
+                        </div>
+                        <div class="network-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="avgUptime">0s</span>
+                                <span class="stat-label">Avg. Uptime</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nodes-list-container">
+                        <div class="list-header">
+                            <h3>Connected Nodes</h3>
+                            <div class="list-filters">
+                                <select id="nodeFilter">
+                                    <option value="all">All Nodes</option>
+                                    <option value="verified">Verified Only</option>
+                                    <option value="active">Active Only</option>
+                                </select>
+                                <input type="text" placeholder="Search nodes..." class="search-input" id="nodeSearch">
+                            </div>
+                        </div>
+                        <div class="nodes-list" id="nodesList">
+                            <!-- Nodes will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Tab -->
+            <div id="content" class="tab-content">
+                <div class="content-header">
+                    <div class="header-title">
+                        <h1>Content Storage</h1>
+                        <p>Manage your distributed content</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="publishContentBtn">
+                            <i class="fas fa-upload"></i> Publish Content
+                        </button>
+                        <button class="btn btn-secondary" id="refreshContentBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-container">
+                    <div class="content-stats">
+                        <div class="content-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-archive"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="totalContent">0</span>
+                                <span class="stat-label">Total Items</span>
+                            </div>
+                        </div>
+                        <div class="content-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="encryptedContent">0</span>
+                                <span class="stat-label">Encrypted</span>
+                            </div>
+                        </div>
+                        <div class="content-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-copy"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="replicatedContent">0</span>
+                                <span class="stat-label">Replicated</span>
+                            </div>
+                        </div>
+                        <div class="content-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="storageUsage">0MB</span>
+                                <span class="stat-label">Storage Used</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-actions-bar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search content..." id="contentSearch">
+                        </div>
+                        <div class="filter-options">
+                            <select id="contentTypeFilter">
+                                <option value="all">All Content</option>
+                                <option value="encrypted">Encrypted Only</option>
+                                <option value="plaintext">Plaintext Only</option>
+                            </select>
+                            <select id="contentSort">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="content-grid" id="contentGrid">
+                        <!-- Content items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security" class="tab-content">
+                <div class="content-header">
+                    <div class="header-title">
+                        <h1>Security Center</h1>
+                        <p>Manage encryption and security settings</p>
+                    </div>
+                </div>
+
+                <div class="security-container">
+                    <div class="security-grid">
+                        <div class="security-card">
+                            <div class="card-header">
+                                <i class="fas fa-lock"></i>
+                                <h3>Encryption Status</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="security-status">
+                                    <div class="status-item">
+                                        <span>Private Messages</span>
+                                        <div class="status-control">
+                                            <span class="status-badge enabled" id="msgEncryptionStatus">Enabled</span>
+                                            <button class="btn btn-sm" id="toggleMsgEncryption">Toggle</button>
+                                        </div>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Content Storage</span>
+                                        <div class="status-control">
+                                            <span class="status-badge disabled" id="contentEncryptionStatus">Disabled</span>
+                                            <button class="btn btn-sm" id="toggleContentEncryption">Toggle</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-card">
+                            <div class="card-header">
+                                <i class="fas fa-user-shield"></i>
+                                <h3>Authentication</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="security-status">
+                                    <div class="status-item">
+                                        <span>Access Control</span>
+                                        <div class="status-control">
+                                            <span class="status-badge" id="authMode">Disabled</span>
+                                            <button class="btn btn-sm" id="toggleAuth">Enable</button>
+                                        </div>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Whitelisted Nodes</span>
+                                        <span id="whitelistCount">0 nodes</span>
+                                    </div>
+                                </div>
+                                <div class="security-actions">
+                                    <button class="btn btn-sm" id="manageWhitelistBtn">
+                                        <i class="fas fa-list"></i> Manage Whitelist
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-card">
+                            <div class="card-header">
+                                <i class="fas fa-key"></i>
+                                <h3>Key Management</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="security-status">
+                                    <div class="status-item">
+                                        <span>Your Public Key</span>
+                                        <span class="status-badge success" id="pubKeyStatus">Available</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Peer Keys Available</span>
+                                        <span id="peerKeysCount">0 keys</span>
+                                    </div>
+                                </div>
+                                <div class="security-actions">
+                                    <button class="btn btn-sm" id="showPublicKeyBtn">
+                                        <i class="fas fa-eye"></i> View Public Key
+                                    </button>
+                                    <button class="btn btn-sm" id="refreshKeysBtn">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-card">
+                            <div class="card-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h3>Network Security</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="security-status">
+                                    <div class="status-item">
+                                        <span>Verified Connections</span>
+                                        <span id="verifiedConnections">0 nodes</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Encryption Rate</span>
+                                        <span id="networkEncryptionRate">95%</span>
+                                    </div>
+                                </div>
+                                <div class="security-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 95%"></div>
+                                    </div>
+                                    <span>Overall Security Score</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-logs">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clipboard-list"></i> Security Events</h3>
+                                <button class="btn btn-sm" id="clearSecurityLogs">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="events-list" id="securityEvents">
+                                    <div class="event-item">
+                                        <i class="fas fa-info-circle info"></i>
+                                        <div class="event-content">
+                                            <p>Security center initialized</p>
+                                            <small>Just now</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="connectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Connect to Node</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="peerAddress">Node Address</label>
+                    <input type="text" id="peerAddress" placeholder="name|ip:port or ip:port">
+                    <small>Format: nodename|192.168.1.100:8001 or 192.168.1.100:8001</small>
+                </div>
+                <div class="form-group">
+                    <label for="connectProxy">Proxy (Optional)</label>
+                    <input type="text" id="connectProxy" placeholder="http://proxy:port or socks5://proxy:port">
+                    <small>Leave empty for direct connection</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Cancel</button>
+                <button class="btn btn-primary" id="confirmConnect">
+                    <i class="fas fa-link"></i> Connect
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-envelope"></i> New Secure Message</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="messageTo">To Node</label>
+                    <select id="messageTo">
+                        <option value="">Select a node...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="messageText">Message</label>
+                    <textarea id="messageText" placeholder="Type your secure message..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="modalEncrypt" checked>
+                        <span class="checkmark"></span>
+                        <i class="fas fa-lock"></i> Encrypt message
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Cancel</button>
+                <button class="btn btn-primary" id="confirmSend">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="publishModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-upload"></i> Publish Content</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="publishContent">Content</label>
+                    <textarea id="publishContent" placeholder="Enter content to publish to the network..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="publishEncrypt">
+                        <span class="checkmark"></span>
+                        <i class="fas fa-lock"></i> Encrypt content for specific nodes
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Cancel</button>
+                <button class="btn btn-primary" id="confirmPublish">
+                    <i class="fas fa-upload"></i> Publish to Network
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="/script.js"></script>
+</body>
+</html>
